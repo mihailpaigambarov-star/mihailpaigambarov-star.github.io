@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Ordadev — Smart City Qyzylorda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <select id="language" class="language" aria-label="Тілді таңдау"><option>Қазақ</option><option>Русский</option><option>English</option></select>
+      <a class="brand" href="#" data-view="home" aria-label="Ordadev басты бет">
+        <span class="brand-mark">✿</span><span><b>Ordadev</b><small>Smart City Qyzylorda</small></span>
+      </a>
+      <nav class="audience-nav" aria-label="Тұрғындар санаты">
+        <button data-category="Аналар үшін"><span>♧</span>Аналар<br>үшін</button>
+        <button data-category="Ерекше қажеттіліктері бар тұрғындар үшін"><span>✿</span>Ерекше<br>қажеттіліктер</button>
+        <button data-category="Қала тұрғындары үшін"><span>▦</span>Қала<br>тұрғындары</button>
+        <button data-category="Ауылдық тұрғындар үшін"><span>⌂</span>Ауылдық<br>тұрғындар</button>
+        <button data-category="Туристер үшін"><span>⚑</span>Туристер<br>үшін</button>
+      </nav>
+      <label class="search"><span>⌕</span><input id="globalSearch" placeholder="Іздеу..." aria-label="Іздеу"></label>
+      <button class="btn btn-primary" id="accountBtn">♙ Менің аккаунтым</button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Мәзір">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> SMART CITY · ҚЫЗЫЛОРДА</span>
+          <h1>Қызылорда өңірінің<br>дамуына өз үлесіңізді<br>қосыңыз!</h1>
+          <p>Ordadev — Қызылорда тұрғындарының пікірін тыңдайтын, қаламызды бірге жақсартатын заманауи платформа.</p>
+          <button class="btn btn-primary btn-large" data-view="feed">Жалғастыру <span>→</span></button>
+        </div>
+        <div class="hero-image" role="img" aria-label="Қызылордадағы Достық үйі ғимараты">
+          <div class="hero-image-overlay"></div>
+          <div class="ornament ornament-one">❧</div>
+          <div class="hero-caption">ҚЫЗЫЛОРДА · БІЗДІҢ ОРТАҚ ҮЙІМІЗ</div>
+        </div>
+      </section>
+
+      <section class="quick-grid">
+        <button class="quick-card" data-view="profile"><span class="quick-icon dark">♙</span><b>Менің аккаунтым</b><small>Өз профиліңізді қараңыз</small><em>›</em></button>
+        <button class="quick-card" data-view="feed"><span class="quick-icon gold">♥</span><b>Жүрек</b><small>Танымал пікірлер мен фотолар</small><em>›</em></button>
+        <button class="quick-card" data-view="create"><span class="quick-icon blue">＋</span><b>Пікір қалдыру</b><small>Өзекті мәселені хабарлаңыз</small><em>›</em></button>
+        <button class="quick-card" data-view="messages"><span class="quick-icon dark">▤</span><b>Хабарламалар</b><small>Жеке чаттар</small><em>›</em></button>
+        <button class="quick-card" data-view="map"><span class="quick-icon dark">➤</span><b>Карта</b><small>Қызылорда картасы</small><em>›</em></button>
+      </section>
+
+      <section class="section-head">
+        <div><span class="section-kicker">БӨЛІМДЕР БОЙЫНША</span><h2>Бөлім дашбордтары</h2></div>
+        <small class="dash-hint">Пікірлерді көру үшін дашбордты басыңыз</small>
+      </section>
+      <div id="homeDashboard" class="section-dashboard-slot"></div>
+      <div id="allSectionDashboards" class="dashboards-grid"></div>
+      <div id="homeDashboardComments" class="dashboard-comments-slot"></div>
+
+      <section class="section-head">
+        <div><span class="section-kicker">ҚАЛАНЫ БІРГЕ ЖАҚСАРТАЙЫҚ</span><h2>Қаламыздағы өзекті мәселелер</h2></div>
+        <button class="text-link" data-view="map">Картадан көру →</button>
+      </section>
+      <div class="map-preview" id="homeMapPreview">
+        <div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-river"></div>
+        <span class="map-pin pin-red p1" data-issue="Жол сапасы нашар · Байқоңыр даңғылы" title="Жол сапасы нашар · Байқоңыр даңғылы"></span><span class="map-pin pin-yellow p2" data-issue="Көшені жарықтандыру қажет" title="Көшені жарықтандыру қажет"></span><span class="map-pin pin-green p3" data-issue="Аула абаттандырылған" title="Аула абаттандырылған"></span><span class="map-pin pin-red p4" data-issue="Жаяу жүргінші жолын жөндеу қажет" title="Жаяу жүргінші жолын жөндеу қажет"></span>
+        <div class="map-preview-label"><b>Қызылорда</b><small>Қаланың интерактивті картасы</small></div>
+      </div>
+    </section>
+
+    <section id="feedView" class="view">
+      <div class="page-heading"><div><span class="section-kicker">ҚОҒАМДАСТЫҚ</span><h1>Жүрек</h1><p>Ең танымал пікірлер мен қалалық жаңалықтар</p></div><button class="btn btn-primary" data-view="create">＋ Пікір қосу</button></div>
+      <div id="feedDashboard" class="section-dashboard-slot"></div>
+      <div class="filter-row"><button class="filter active" data-filter="Барлығы">Барлығы</button><button class="filter" data-filter="Мәселе">Мәселе</button><button class="filter" data-filter="Іс-шара">Іс-шара</button><button class="filter" data-filter="Қала өмірі">Қала өмірі</button><button class="filter" data-filter="Қоғам">Қоғам</button></div>
+      <div class="feed-layout"><div id="postsGrid" class="posts-grid"></div><aside class="side-card"><div class="side-icon">✦</div><h3>Қалаға үлес қосыңыз</h3><p>Өзіңіз байқаған мәселені фото және қысқаша сипаттамамен бөлісіңіз. Әр пікір қаланың дамуына көмектеседі.</p><button class="btn btn-outline" data-view="create">Пікір қалдыру</button><hr><b>Қауымдастық ережесі</b><small>Сыпайы пікір қалдырып, жеке деректерді жарияламаңыз.</small></aside></div>
+    </section>
+
+    <section id="createView" class="view">
+      <div class="page-heading"><div><span class="section-kicker">ӨЗ ДАУЫСЫҢЫЗ МАҢЫЗДЫ</span><h1>＋ Пікір қалдыру</h1><p>Өзіңіз байқаған мәселе туралы хабарлаңыз</p></div></div>
+      <div id="createDashboard" class="section-dashboard-slot"></div>
+      <div class="create-layout">
+        <form id="postForm" class="form-card">
+          <label class="upload-box" for="photoInput"><span class="upload-symbol">▧</span><b>Сурет жүктеу</b><small>JPG, PNG · 5 MB дейін</small><img id="imagePreview" alt="Жүктелген суреттің алдын ала көрінісі" hidden></label>
+          <input id="photoInput" type="file" accept="image/png,image/jpeg" hidden>
+          <label class="field-label" for="postText">Пікіріңізді жазыңыз</label>
+          <textarea id="postText" required maxlength="800" placeholder="Мәселені нақты сипаттаңыз..."></textarea>
+          <div class="form-bottom"><label class="field-label" for="category">Категорияны таңдаңыз</label><select id="category"><option>Жол</option><option>Тазалық</option><option>Қоғамдық көлік</option><option>Жарықтандыру</option><option>Көгалдандыру</option><option>Қоғам</option><option>Басқа</option></select></div>
+          <label class="field-label" for="district">Аудан / мекенжай (міндетті емес)</label><input id="district" placeholder="Мысалы: Байқоңыр даңғылы">
+          <button class="btn btn-primary btn-submit" type="submit">➤ Жариялау</button>
+          <p class="form-note">Жарияламас бұрын жеке телефон, email немесе құпия деректерді қоспаңыз.</p>
+        </form>
+        <aside class="reminder-card"><div class="bulb">☼</div><h3>Есте сақтаңыз!</h3><p>Пікіріңіз нақты мәселе туралы болуы керек. Қоғамдық қызметтерге қатысты өтініштер алдымен модерациядан және тексеруден өтеді.</p><div class="gold-divider">❧</div></aside>
+      </div>
+    </section>
+
+    <section id="mapView" class="view">
+      <div class="page-heading"><div><span class="section-kicker">ҚАЛАЛЫҚ МОНИТОРИНГ</span><h1>📍 Қала картасы</h1><p>Қаладағы мәселелердің интерактивті көрінісі</p></div><span class="demo-tag">ДЕМО КАРТА</span></div>
+      <div id="mapDashboard" class="section-dashboard-slot"></div>
+      <div class="map-toolbar"><button class="ai-pill" id="aiMapBtn">✦ ЖИ талдауы</button><input id="mapSearch" placeholder="Аудан немесе мекенжай іздеу..."><span class="map-legend"><i class="red"></i> Мәселе бар <i class="yellow"></i> Жақсарту қажет <i class="green"></i> Жақсы</span></div>
+      <div class="map-canvas" id="mapCanvas">
+        <div class="map-block block1"></div><div class="map-block block2"></div><div class="map-block block3"></div><div class="map-block block4"></div><div class="map-block block5"></div>
+        <div class="map-river large"></div><div class="map-road map-road1"></div><div class="map-road map-road2"></div><div class="map-road map-road3"></div>
+        <span class="map-pin pin-red m1" data-issue="Жол сапасы нашар · Байқоңыр даңғылы"></span><span class="map-pin pin-yellow m2" data-issue="Көшені жарықтандыру қажет"></span><span class="map-pin pin-red m3" data-issue="Жаяу жүргінші жолын жөндеу қажет"></span><span class="map-pin pin-green m4" data-issue="Аула абаттандырылған"></span><span class="map-pin pin-yellow m5" data-issue="Қоқыс жәшіктерін көбейту ұсынысы"></span><span class="map-pin pin-red m6" data-issue="Жол жабынында ақау бар"></span>
+        <div class="map-popup" id="mapPopup"><button id="closePopup">×</button><span class="red-dot"></span><b id="popupTitle">Жол сапасы нашар</b><p>Тұрғындар пікірі негізінде тіркелген мәселе.</p><small>AI алдын ала санаты · Тексеруді күтуде</small></div>
+        <div class="map-zoom"><button id="zoomIn">＋</button><button id="zoomOut">−</button></div>
+        <div class="map-credit">Схемалық демо-карта · Нақты 2GIS картасы емес</div>
+      </div>
+      <div class="ai-summary" id="aiSummary" hidden><b>✦ ЖИ қысқаша талдауы</b><p>Картадағы демонстрациялық деректерде жол сапасы мен көше жарығы бойынша қайталанатын өтініштер бар. Бұл қорытынды нақты геодерек емес.</p></div>
+    </section>
+
+    <section id="messagesView" class="view">
+      <div class="page-heading"><div><span class="section-kicker">ҚАУЫМДАСТЫҚ</span><h1>Хабарламалар</h1><p>Тұрғындар арасындағы жеке хат алмасу</p></div></div>
+      <div id="messagesDashboard" class="section-dashboard-slot"></div>
+      <div class="chat-shell"><aside class="chat-list"><div class="chat-list-title">Чаттар <span>2</span></div><button class="chat-contact active" data-chat="Қала тұрғындары"><span class="avatar">Қ</span><span><b>Қала тұрғындары</b><small>Сәлеметсіз бе!</small></span><time>14:20</time></button><button class="chat-contact" data-chat="Аула бастамасы"><span class="avatar mint">А</span><span><b>Аула бастамасы</b><small>Кездесу уақыты...</small></span><time>Кеше</time></button></aside><div class="chat-main"><div class="chat-header"><span class="avatar">Қ</span><div><b id="chatTitle">Қала тұрғындары</b><small>Қауымдастық чаты</small></div></div><div class="chat-messages" id="chatMessages"><div class="message received">Сәлеметсіз бе! Біздің көшедегі жарық мәселесін талқылайық.<small>14:12</small></div><div class="message sent">Иә, осы мәселені картаға да белгілеп қойдым.<small>14:20</small></div></div><form id="chatForm" class="chat-compose"><input id="chatInput" placeholder="Хабарлама жазыңыз..." autocomplete="off"><button class="btn btn-primary" type="submit">➤</button></form><p class="chat-note">Бұл бөлім тек тұрғындар арасындағы демо чат. Мемлекеттік қызметкерлердің жеке байланыс деректері көрсетілмейді.</p></div></div>
+    </section>
+
+    <section id="profileView" class="view">
+      <div class="profile-layout"><aside class="profile-sidebar"><div class="profile-avatar">A</div><h2 id="profileName">Ақнұр</h2><small>@ordadev_user</small><div class="profile-stats"><div><b id="myPosts">1</b><small>Пікір</small></div><div><b id="myLikes">0</b><small>Лайк</small></div><div><b id="myReposts">0</b><small>Репост</small></div></div><nav class="profile-menu"><button class="active">♙ Менің аккаунтым</button><button data-view="feed">♥ Жүрегім</button><button data-view="create">＋ Менің пікірлерім</button><button data-view="messages">▤ Хабарламалар</button><button id="settingsBtn">⚙ Параметрлер</button><button id="logoutBtn">↪ Шығу</button></nav></aside><div class="profile-content"><div class="profile-banner"><h2>Қызылорда —<br>біздің ортақ үйіміз!</h2></div><div id="profileDashboard" class="section-dashboard-slot"></div><h2>Жақында белсенділік</h2><div class="activity-cards"><div><span>●</span><b id="activityPosts">1</b><small>Пікір</small></div><div><span>♥</span><b id="activityLikes">0</b><small>Лайк</small></div><div><span>➦</span><b id="activityReposts">0</b><small>Репост</small></div></div><h3>Соңғы пікірлеріңіз</h3><div id="myActivity" class="my-activity"><p>Әзірге демо профильдегі белсенділік осы.</p></div></div></div>
+    </section>
+
+    <section id="adminView" class="view">
+      <div class="page-heading"><div><span class="section-kicker">БАСҚАРУ ОРТАЛЫҒЫ</span><h1>Әкімші панелі</h1><p>ЖИ талдауы, тексеру және өтініштерді басқару</p></div><span class="demo-tag">ADMIN DEMO</span></div>
+      <div id="adminDashboard" class="section-dashboard-slot"></div>
+      <div class="admin-notice">ЖИ ұсынған санат пен басымдық — алдын ала көмекші белгі. Әр өтінішті адам тексеріп, содан кейін ғана ресми арнаға бағыттайды.</div>
+      <div class="admin-stats"><div><small>Кезектегі өтініш</small><b id="queueCount">3</b></div><div><small>Жоғары басымдық</small><b id="highPriorityCount">1</b></div><div><small>Тексерілген</small><b id="approvedCount">0</b></div></div>
+      <div class="admin-table-wrap"><div class="table-title"><h2>AI талдау кезегі</h2><button class="btn btn-outline" id="reanalyzeBtn">✦ Қайта талдау</button></div><div id="adminQueue"></div></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand"><span class="brand-mark">✿</span><b>Ordadev</b></div><span>Қызылорда қаласының Smart City платформасы</span><span>© 2026 Ordadev · Демо нұсқа</span><button id="adminAccess">Әкімшіге кіру</button></footer>
+
+  <div class="modal-backdrop" id="commentsModal" hidden><div class="modal comments-modal"><button class="modal-close" data-close="commentsModal">×</button><div id="postCommentsModalBody"></div></div></div>
+  <div class="modal-backdrop" id="loginModal" hidden><div class="modal"><button class="modal-close" data-close="loginModal">×</button><div class="brand-mark large-mark">✿</div><h2>Ordadev-ке қош келдіңіз!</h2><p>Жеке профиліңізді ашу үшін жүйеге кіріңіз.</p><button class="btn btn-primary google-btn" id="googleLogin">G&nbsp; Google арқылы кіру</button><small>Демо режим: нақты Google OAuth әлі қосылмаған.</small></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
